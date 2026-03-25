@@ -1,0 +1,113 @@
+WASTE CLASSIFICATION SYSTEM - FUNCTION DOCUMENTATION
+====================================================
+
+1. DATA LOADER MODULE (src/data_loader.py)
+------------------------------------------
+
+WasteDataLoader class:
+- __init__(self, data_path, img_size=(224, 224), batch_size=32): Initializes the data loader with path, image size, and batch size
+- load_data_from_directory(self): Loads images from organized directory structure (expects data_path/class_name/image.jpg format)
+- preprocess_images(self, images): Normalizes pixel values to [0, 1] range
+- get_data_generators(self, x_train, y_train, x_val, y_val): Creates data generators with augmentation for training
+- visualize_sample_images(self, images, labels, num_samples=9): Visualizes sample images from the dataset
+
+load_and_prepare_data(data_path, test_size=0.2, val_size=0.2, img_size=(224, 224), batch_size=32): Convenience function to load and prepare data for training
+
+2. MODEL MODULE (src/model.py)
+------------------------------
+
+WasteClassificationModel class:
+- __init__(self, input_shape=(224, 224, 3), num_classes=5, model_type='custom'): Initializes the model with input shape, number of classes, and model type
+- build_custom_cnn(self): Builds a custom CNN model from scratch
+- build_transfer_learning_model(self, base_model_name='vgg16'): Builds a model using transfer learning with specified base model
+- build_model(self): Builds the selected model architecture based on model_type
+- compile_model(self, learning_rate=0.001): Compiles the model with optimizer, loss, and metrics
+- get_model_summary(self): Gets model summary
+
+AdvancedWasteModel class:
+- __init__(self, input_shape=(224, 224, 3), num_classes=5): Initializes the advanced model
+- attention_block(self, inputs, filters): Implements attention mechanism to highlight important features
+- build_advanced_model(self): Builds an advanced model with attention and residual connections
+
+create_model(model_type='custom', input_shape=(224, 224, 3), num_classes=5, learning_rate=0.001): Convenience function to create and compile the model
+
+3. TRAINING MODULE (src/train.py)
+---------------------------------
+
+train_model(model, train_generator, val_generator, epochs=50, model_save_path="models/waste_classifier.h5"): Trains the model with callbacks for early stopping, learning rate reduction, and model saving
+
+plot_training_history(history): Plots training history including loss and accuracy
+
+save_training_config(config, filepath="results/training_config.json"): Saves training configuration to a JSON file
+
+main(): Main function to orchestrate the training process
+
+train_with_different_configs(): Function to train with different configurations and compare results
+
+4. EVALUATION MODULE (src/evaluation.py)
+----------------------------------------
+
+calculate_metrics(y_true, y_pred, class_names): Calculates various evaluation metrics including accuracy, precision, recall, and F1 score
+
+plot_confusion_matrix(y_true, y_pred, class_names, save_path=None): Plots confusion matrix
+
+plot_classification_report(y_true, y_pred, class_names, save_path=None): Plots classification report as heatmap
+
+evaluate_model(model, x_test, y_test, class_names, save_results=True, results_dir='results'): Comprehensive evaluation of the model
+
+evaluate_predictions_vs_actual(y_true, y_pred, y_pred_proba, class_names, num_samples=9): Compares predictions vs actual for visualization
+
+compare_models(model_results, model_names, metric='accuracy'): Compares multiple models based on a specific metric
+
+save_evaluation_results(metrics, filepath="results/final_evaluation.json"): Saves evaluation results to a JSON file
+
+main(): Main function to demonstrate evaluation
+
+5. PREDICTION MODULE (src/predict.py)
+-------------------------------------
+
+WastePredictor class:
+- __init__(self, model_path, class_names=['glass', 'metal', 'paper', 'plastic', 'organic']): Initializes the predictor with model path and class names
+- load_trained_model(self): Loads the trained model from file
+- preprocess_single_image(self, image_path, img_size=(224, 224)): Preprocesses a single image for prediction
+- predict_single_image(self, image_path): Predicts the class of a single image
+- predict_batch(self, image_paths): Predicts classes for a batch of images
+- predict_from_camera(self): Performs real-time prediction using webcam
+- visualize_prediction(self, image_path): Visualizes the prediction with the image
+- get_prediction_probabilities(self, image_path): Gets prediction probabilities for all classes
+
+main(): Main function to demonstrate prediction capabilities
+
+create_simple_prediction_script(): Creates a simple prediction script for easy use
+
+create_gui_interface(): Creates a simple GUI interface for prediction (requires tkinter)
+
+6. MAIN SCRIPT (main.py)
+------------------------
+
+main(): Main function to run the complete waste classification pipeline
+
+run_training_pipeline(args): Runs the complete training pipeline
+
+run_evaluation(args): Runs model evaluation
+
+run_prediction(args): Runs prediction on a single image
+
+run_full_pipeline(args): Runs the complete pipeline: train, evaluate, and predict
+
+7. DATASET UTILITIES (utils/dataset_utils.py)
+---------------------------------------------
+
+check_dataset_structure(data_path): Checks if the dataset follows the expected structure
+
+resize_images_in_directory(source_dir, target_dir, target_size=(224, 224)): Resizes all images in a directory structure to a target size
+
+analyze_dataset_distribution(data_path): Analyzes the distribution of images in the dataset
+
+validate_image_files(data_path): Validates that all image files in the dataset are readable
+
+create_subset_dataset(source_dir, target_dir, subset_ratio=0.1): Creates a subset of the dataset for testing purposes
+
+download_sample_dataset_if_needed(data_path): Placeholder function to download a sample dataset if needed
+
+calculate_dataset_statistics(data_path): Calculates comprehensive statistics about the dataset

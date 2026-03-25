@@ -44,11 +44,43 @@ The project uses a labeled image dataset consisting of various street waste cate
 
 ## Usage
 
+### 🎨 Modern GUI Interface (Recommended)
+
+The project now features a **stunning modern UI** with animations, effects, and professional design!
+
+**Quick Start:**
+```bash
+# Windows - Double-click this file:
+run_modern_gui.bat
+
+# Or run from command line:
+python launch_modern_gui.py
+```
+
+**Features:**
+- ✨ Modern dark theme with gradient effects
+- 🎯 Real-time confidence visualization with animated progress bars
+- 📊 Interactive category breakdown with icons
+- 🔘 Smooth hover effects and transitions
+- 📱 Professional two-column responsive layout
+- ⚡ Live status indicators and notifications
+
+📖 **See full details**: [UI_FEATURES.md](UI_FEATURES.md)
+
+### Command Line Interface
+
 1. Prepare your dataset in the `data/raw/` folder
 2. Run the preprocessing script to prepare the data
 3. Train the model using the training script
 4. Evaluate the model performance
 5. Use the prediction script for real-time classification
+
+### Alternative Simple GUI
+
+For a simpler interface, you can also use:
+```bash
+python simple_predictor.py
+```
 
 ## Key Features
 
